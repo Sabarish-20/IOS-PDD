@@ -6,12 +6,24 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
-struct PDDApp: App {
+struct GriefBridgeApp: App {
+    @StateObject private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRootView()
+                .environmentObject(appState)
+                .preferredColorScheme(appState.appearance.colorScheme)
         }
+        .modelContainer(for: [
+            GBUser.self,
+            GBMemoryProfile.self,
+            GBMemoryItem.self,
+            GBJournalEntry.self,
+            GBCollaborator.self
+        ])
     }
 }
