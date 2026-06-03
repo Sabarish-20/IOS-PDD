@@ -239,13 +239,91 @@ struct HomeDashboardView: View {
 
             Group {
                 if let item = memoryOfTheDay {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(item.caption.isEmpty ? item.type.rawValue : item.caption)
-                            .font(.callout.weight(.semibold))
-                            .foregroundStyle(.primary)
-                        Text("Shared by \(item.sharedBy) · \(item.memoryDate.formatted(date: .abbreviated, time: .omitted))")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 12) {
+                        // 1. High-Fidelity Preview Box based on media type
+                        ZStack {
+                            if let data = item.thumbnailData, let uiImage = UIImage(data: data), item.type == .photo {
+                                Image(uiImage: uiImage)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(height: 140)
+                                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            } else if let data = item.thumbnailData, item.type == .video {
+                                VideoThumbnailView(data: data)
+                                    .frame(height: 140)
+                            } else if item.type == .voice {
+                                ZStack {
+                                    LinearGradient(
+                                        colors: [GBTheme.primary.opacity(0.06), GBTheme.accentPink.opacity(0.04)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                    .frame(height: 80)
+                                    
+                                    HStack(spacing: 12) {
+                                        Image(systemName: "waveform")
+                                            .font(.system(size: 24))
+                                            .foregroundStyle(GBTheme.primary)
+                                        
+                                        HStack(spacing: 3) {
+                                            ForEach(0..<15, id: \.self) { i in
+                                                let heights: [CGFloat] = [10, 20, 14, 28, 18, 24, 12, 16]
+                                                Capsule()
+                                                    .fill(GBTheme.primary.opacity(0.7))
+                                                    .frame(width: 3, height: heights[i % heights.count])
+                                            }
+                                        }
+                                    }
+                                }
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(GBTheme.primary.opacity(0.12), lineWidth: 1))
+                            } else if item.type == .story {
+                                if let note = item.contentNote, !note.isEmpty {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Image(systemName: "text.quote")
+                                            .font(.system(size: 14))
+                                            .foregroundStyle(GBTheme.primary)
+                                            .opacity(0.8)
+                                        Text(note)
+                                            .font(.system(.subheadline, design: .serif))
+                                            .foregroundStyle(.primary)
+                                            .lineLimit(3)
+                                            .lineSpacing(2)
+                                    }
+                                    .padding(12)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(
+                                        LinearGradient(
+                                            colors: [Color(hex: 0xFCF8F2), Color(hex: 0xFDFBF7)],
+                                            startPoint: .top,
+                                            endPoint: .bottom
+                                        )
+                                    )
+                                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color(hex: 0xEAE1D4), lineWidth: 1))
+                                }
+                            } else if item.type == .photo {
+                                // Fallback photo placeholder
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .fill(Color(.secondarySystemBackground))
+                                        .frame(height: 140)
+                                    Image(systemName: "photo")
+                                        .font(.system(size: 32))
+                                        .foregroundStyle(GBTheme.primary.opacity(0.6))
+                                }
+                            }
+                        }
+                        
+                        // 2. Caption and metadata
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(item.caption.isEmpty ? item.type.rawValue : item.caption)
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                            Text("Shared by \(item.sharedBy.starts(with: "http") ? "Family" : item.sharedBy) · \(item.memoryDate.formatted(date: .abbreviated, time: .omitted))")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 } else if let quote = primaryProfile?.alwaysSaid, !quote.isEmpty {
                     Text("“\(quote)”")

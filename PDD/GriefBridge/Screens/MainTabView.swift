@@ -2,6 +2,7 @@ import SwiftData
 import SwiftUI
 
 struct MainTabView: View {
+    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var appState: AppState
     @StateObject private var tabRouter = MainTabRouter()
 
@@ -12,6 +13,25 @@ struct MainTabView: View {
     }
 
     private var primaryProfile: GBMemoryProfile? { profiles.first }
+
+    init() {
+        // Configure standard tab bar appearance to prevent unwanted color shifts
+        let tabBarAppearance = UITabBarAppearance()
+        tabBarAppearance.configureWithDefaultBackground()
+        tabBarAppearance.backgroundColor = .systemBackground
+        UITabBar.appearance().standardAppearance = tabBarAppearance
+        UITabBar.appearance().scrollEdgeAppearance = tabBarAppearance
+        
+        // Configure standard navigation bar appearance globally
+        let navBarAppearance = UINavigationBarAppearance()
+        navBarAppearance.configureWithOpaqueBackground()
+        navBarAppearance.backgroundColor = .systemBackground
+        navBarAppearance.titleTextAttributes = [.foregroundColor: UIColor.label]
+        navBarAppearance.largeTitleTextAttributes = [.foregroundColor: UIColor.label]
+        UINavigationBar.appearance().standardAppearance = navBarAppearance
+        UINavigationBar.appearance().compactAppearance = navBarAppearance
+        UINavigationBar.appearance().scrollEdgeAppearance = navBarAppearance
+    }
 
     var body: some View {
         TabView(selection: $tabRouter.selectedTab) {
@@ -52,6 +72,38 @@ struct MainTabView: View {
         .sheet(isPresented: $tabRouter.showingAddMemory) {
             NavigationStack {
                 AddMemoryView()
+            }
+        }
+        .task {
+            // Restore profile if local SwiftData query is empty but authenticated
+            if profiles.isEmpty, let token = appState.token, let userId = appState.userId {
+                do {
+                    if let remoteProfile = try await GBAPIClient.shared.fetchProfile(token: token, userId: userId) {
+                        await MainActor.run {
+                            let rel = GBRelationship(rawValue: remoteProfile.relationship ?? "") ?? .other
+                            let traits = (remoteProfile.traits ?? []).compactMap(GBPersonalityTrait.init(rawValue:))
+                            let alwaysSaid = remoteProfile.phrases?.first ?? ""
+                            
+                            let localProfile = GBMemoryProfile(
+                                fullName: remoteProfile.name,
+                                dateOfBirth: nil,
+                                dateOfPassing: nil,
+                                relationship: rel,
+                                gender: remoteProfile.voiceModelUrl,
+                                profilePhotoData: nil,
+                                personalityTraits: traits,
+                                alwaysSaid: alwaysSaid,
+                                loveLanguage: .words,
+                                topicsLoved: [],
+                                voiceAssetNote: remoteProfile.voiceId != nil ? "Bridge Voice ID: \(remoteProfile.voiceId!)" : nil
+                            )
+                            modelContext.insert(localProfile)
+                            try? modelContext.save()
+                        }
+                    }
+                } catch {
+                    print("Failed to restore memory profile on startup: \(error.localizedDescription)")
+                }
             }
         }
     }

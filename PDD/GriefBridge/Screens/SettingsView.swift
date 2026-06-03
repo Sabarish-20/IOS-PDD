@@ -11,6 +11,13 @@ struct SettingsView: View {
     @State private var privateMode = true
     @State private var showingFeedback = false
 
+    private var profileSubtitle: String {
+        if let primary = profiles.first {
+            return primary.relationship.rawValue
+        }
+        return "GriefBridge member"
+    }
+
     var body: some View {
         List {
             Section {
@@ -21,7 +28,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(appState.userDisplayName)
                             .font(.headline)
-                        Text("GriefBridge member")
+                        Text(profileSubtitle)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -38,22 +45,6 @@ struct SettingsView: View {
                 .accessibilityIdentifier(GBAccessibilityID.settingsThemePicker)
             }
 
-            Section("Memory profile settings") {
-                if profiles.isEmpty {
-                    Button("Create memory profile") {
-                        appState.phase = .createMemoryProfile
-                    }
-                } else {
-                    ForEach(profiles) { p in
-                        HStack {
-                            Text(p.fullName)
-                            Spacer()
-                            Text(p.relationship.rawValue)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
-            }
 
             Section("Notifications") {
                 Toggle("Milestone alerts", isOn: $milestoneAlerts)
@@ -75,6 +66,15 @@ struct SettingsView: View {
                 LabeledContent("Tagline", value: "Keep their memory alive")
                 Button("Send feedback") {
                     showingFeedback = true
+                }
+            }
+
+            Section {
+                Button(role: .destructive) {
+                    appState.signOut()
+                } label: {
+                    Text("Log Out")
+                        .frame(maxWidth: .infinity, alignment: .center)
                 }
             }
         }

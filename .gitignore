@@ -1,0 +1,7 @@
+.DS_Store
+xcuserdata/
+*.mp3
+*.wav
+*.bin
+build/
+DerivedData/

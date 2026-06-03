@@ -24,7 +24,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		ABFC33D52FAD819300CF4686 /* PDD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PDD.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABFC33D52FAD819300CF4686 /* GriefBridge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GriefBridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABFC33E22FAD819600CF4686 /* PDDTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PDDTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABFC33EC2FAD819600CF4686 /* PDDUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PDDUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -85,7 +85,7 @@
 		ABFC33D62FAD819300CF4686 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				ABFC33D52FAD819300CF4686 /* PDD.app */,
+				ABFC33D52FAD819300CF4686 /* GriefBridge.app */,
 				ABFC33E22FAD819600CF4686 /* PDDTests.xctest */,
 				ABFC33EC2FAD819600CF4686 /* PDDUITests.xctest */,
 			);
@@ -95,9 +95,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		ABFC33D42FAD819300CF4686 /* PDD */ = {
+		ABFC33D42FAD819300CF4686 /* GriefBridge */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = ABFC33F62FAD819600CF4686 /* Build configuration list for PBXNativeTarget "PDD" */;
+			buildConfigurationList = ABFC33F62FAD819600CF4686 /* Build configuration list for PBXNativeTarget "GriefBridge" */;
 			buildPhases = (
 				ABFC33D12FAD819300CF4686 /* Sources */,
 				ABFC33D22FAD819300CF4686 /* Frameworks */,
@@ -110,11 +110,11 @@
 			fileSystemSynchronizedGroups = (
 				ABFC33D72FAD819300CF4686 /* PDD */,
 			);
-			name = PDD;
+			name = GriefBridge;
 			packageProductDependencies = (
 			);
 			productName = PDD;
-			productReference = ABFC33D52FAD819300CF4686 /* PDD.app */;
+			productReference = ABFC33D52FAD819300CF4686 /* GriefBridge.app */;
 			productType = "com.apple.product-type.application";
 		};
 		ABFC33E12FAD819600CF4686 /* PDDTests */ = {
@@ -171,7 +171,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2640;
-				LastUpgradeCheck = 2640;
+				LastUpgradeCheck = 2650;
 				TargetAttributes = {
 					ABFC33D42FAD819300CF4686 = {
 						CreatedOnToolsVersion = 26.4.1;
@@ -200,7 +200,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				ABFC33D42FAD819300CF4686 /* PDD */,
+				ABFC33D42FAD819300CF4686 /* GriefBridge */,
 				ABFC33E12FAD819600CF4686 /* PDDTests */,
 				ABFC33EB2FAD819600CF4686 /* PDDUITests */,
 			);
@@ -258,12 +258,12 @@
 /* Begin PBXTargetDependency section */
 		ABFC33E42FAD819600CF4686 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = ABFC33D42FAD819300CF4686 /* PDD */;
+			target = ABFC33D42FAD819300CF4686 /* GriefBridge */;
 			targetProxy = ABFC33E32FAD819600CF4686 /* PBXContainerItemProxy */;
 		};
 		ABFC33EE2FAD819600CF4686 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = ABFC33D42FAD819300CF4686 /* PDD */;
+			target = ABFC33D42FAD819300CF4686 /* GriefBridge */;
 			targetProxy = ABFC33ED2FAD819600CF4686 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -327,6 +327,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -383,6 +384,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -395,8 +397,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 45FKWQFHBU;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone to let you speak to your loved one's memory persona.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to let you upload photos of your loved one.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -406,9 +411,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				INFOPLIST_KEY_CFBundleDisplayName = GriefBridge;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = sabarish.PDD;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = sabarish.GriefBridge;
+				PRODUCT_NAME = GriefBridge;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -426,8 +432,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 45FKWQFHBU;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We need access to your microphone to let you speak to your loved one's memory persona.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photo library to let you upload photos of your loved one.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -437,9 +446,10 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				INFOPLIST_KEY_CFBundleDisplayName = GriefBridge;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = sabarish.PDD;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = sabarish.GriefBridge;
+				PRODUCT_NAME = GriefBridge;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -542,7 +552,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		ABFC33F62FAD819600CF4686 /* Build configuration list for PBXNativeTarget "PDD" */ = {
+		ABFC33F62FAD819600CF4686 /* Build configuration list for PBXNativeTarget "GriefBridge" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				ABFC33F72FAD819600CF4686 /* Debug */,

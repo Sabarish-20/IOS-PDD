@@ -45,6 +45,7 @@ final class GBMemoryProfile {
     var dateOfBirth: Date?
     var dateOfPassing: Date?
     var relationshipRaw: String
+    var gender: String?
     var profilePhotoData: Data?
 
     var personalityTraitsRaw: [String]
@@ -60,6 +61,7 @@ final class GBMemoryProfile {
         dateOfBirth: Date? = nil,
         dateOfPassing: Date? = nil,
         relationship: GBRelationship = .other,
+        gender: String? = nil,
         profilePhotoData: Data? = nil,
         personalityTraits: [GBPersonalityTrait] = [],
         alwaysSaid: String = "",
@@ -72,6 +74,7 @@ final class GBMemoryProfile {
         self.dateOfBirth = dateOfBirth
         self.dateOfPassing = dateOfPassing
         self.relationshipRaw = relationship.rawValue
+        self.gender = gender
         self.profilePhotoData = profilePhotoData
         self.personalityTraitsRaw = personalityTraits.map(\.rawValue)
         self.alwaysSaid = alwaysSaid

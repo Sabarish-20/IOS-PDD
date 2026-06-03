@@ -38,6 +38,10 @@ final class AppState: ObservableObject {
     @Published var phase: Phase = .splash
     @Published var userDisplayName: String = "Friend"
     @Published var appearance: Appearance
+    
+    @Published var isAuthenticated = false
+    @Published var token: String? = nil
+    @Published var userId: String? = nil
 
     var isUITesting: Bool {
         ProcessInfo.processInfo.arguments.contains("-uiTesting")
@@ -45,9 +49,41 @@ final class AppState: ObservableObject {
 
     func advanceFromSplash() { phase = .onboarding }
     func completeOnboarding() { phase = .auth }
-    func completeAuth() {
+    
+    @MainActor
+    func signIn(username: String, password: String) async throws {
+        let auth = try await GBAPIClient.shared.supabaseSignIn(username: username, password: password)
+        self.token = auth.access_token
+        self.userId = auth.user.id
+        self.isAuthenticated = true
+        
+        // Fetch profile from Supabase if it exists
+        if let profile = try? await GBAPIClient.shared.fetchProfile(token: auth.access_token, userId: auth.user.id) {
+            self.userDisplayName = profile.name
+            self.phase = .home
+        } else {
+            self.userDisplayName = username
+            self.phase = .createMemoryProfile
+        }
+    }
+    
+    @MainActor
+    func signUp(username: String, password: String) async throws {
+        let auth = try await GBAPIClient.shared.supabaseSignUp(username: username, password: password)
+        self.token = auth.access_token
+        self.userId = auth.user.id
+        self.isAuthenticated = true
+        self.userDisplayName = username
+        self.phase = .createMemoryProfile
+    }
+    
+    @MainActor
+    func signOut() {
+        token = nil
+        userId = nil
+        isAuthenticated = false
         userDisplayName = "Friend"
-        phase = .createMemoryProfile
+        phase = .auth
     }
 
     func completeMemoryProfile() { phase = .home }
