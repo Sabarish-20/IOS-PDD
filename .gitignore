@@ -5,3 +5,5 @@ xcuserdata/
 *.bin
 build/
 DerivedData/
+Secrets.plist
+

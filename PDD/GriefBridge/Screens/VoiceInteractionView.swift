@@ -12,7 +12,6 @@ final class AudioRecorderManager: NSObject, ObservableObject {
         do {
             try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
             try session.setActive(true)
-            
             let tempDir = FileManager.default.temporaryDirectory
             let fileURL = tempDir.appendingPathComponent("user-speech.m4a")
             self.recordingURL = fileURL

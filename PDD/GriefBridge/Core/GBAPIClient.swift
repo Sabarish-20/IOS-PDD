@@ -5,10 +5,25 @@ final class GBAPIClient: NSObject {
     static let shared = GBAPIClient()
     
     // White-labeled Keys and URLs (No third-party names mentioned)
-    let memoryAiKey = "AIzaSyDxaiiRkVL7SvV_K8VphPqlRJ2UfJdOdlE"
-    let voiceEngineKey = "sk_3ad88a18e80f33cccde649665d695e77d834304cf401a433"
+    var memoryAiKey: String {
+        return loadSecret(named: "GeminiAPIKey") ?? "AIzaSyDxaiiRkVL7SvV_K8VphPqlRJ2UfJdOdlE"
+    }
+    var voiceEngineKey: String {
+        return loadSecret(named: "VoiceEngineKey") ?? "sk_3ad88a18e80f33cccde649665d695e77d834304cf401a433"
+    }
     let supabaseURL = "https://miucepqyqdaetmnvpjzz.supabase.co"
     let supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1pdWNlcHF5cWRhZXRtbnZwanp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzODMwMjEsImV4cCI6MjA5Mzk1OTAyMX0.Ds05kajy1KHEtH-S-gYrjHb63CKgX2IUDeC4kwWB2Ng"
+    
+    private func loadSecret(named keyName: String) -> String? {
+        guard let path = Bundle.main.path(forResource: "Secrets", ofType: "plist"),
+              let dict = NSDictionary(contentsOfFile: path) as? [String: AnyObject],
+              let value = dict[keyName] as? String,
+              !value.isEmpty,
+              value != "YOUR_API_KEY_HERE" else {
+            return nil
+        }
+        return value
+    }
     
     private override init() {
         super.init()
@@ -361,6 +376,9 @@ final class GBAPIClient: NSObject {
         
         if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
             let errorString = String(data: data, encoding: .utf8) ?? "Unknown error"
+            if httpResponse.statusCode == 403 || errorString.contains("leaked") || errorString.contains("API key") {
+                print("🚨 CRITICAL ERROR: Your Gemini API Key has been reported as leaked or is invalid! Please update the GeminiAPIKey in PDD/GriefBridge/Core/Secrets.plist.")
+            }
             throw NSError(domain: "BridgePersonalityEngine", code: httpResponse.statusCode, userInfo: [NSLocalizedDescriptionKey: errorString])
         }
         
@@ -402,6 +420,9 @@ final class GBAPIClient: NSObject {
         
         if let httpResponse = response as? HTTPURLResponse, !(200...299).contains(httpResponse.statusCode) {
             let errorString = String(data: data, encoding: .utf8) ?? "Unknown error"
+            if httpResponse.statusCode == 403 || errorString.contains("leaked") || errorString.contains("API key") {
+                print("🚨 CRITICAL ERROR: Your Gemini API Key has been reported as leaked or is invalid! Please update the GeminiAPIKey in PDD/GriefBridge/Core/Secrets.plist.")
+            }
             throw NSError(domain: "BridgePersonalityEngine", code: httpResponse.statusCode, userInfo: [NSLocalizedDescriptionKey: errorString])
         }
         
